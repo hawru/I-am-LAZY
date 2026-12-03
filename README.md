@@ -6,7 +6,7 @@
 
 &#x20;  &#x20;
 
-[**Download I am LAZY**](https://github.com/hawru/I-am-LAZY/releases) · [Report a Bug](https://github.com/hawru/I-am-LAZY/issues) [How to setup GPU acceleration](https://github.com/hawru/I-am-LAZY/blob/main/SETUP%20GPU%20ACCELERATION)
+[**Download I am LAZY**](https://github.com/hawru/I-am-LAZY/releases) · [Report a Bug](https://github.com/hawru/I-am-LAZY/issues) · [How to setup GPU acceleration](https://github.com/hawru/I-am-LAZY/blob/main/SETUP%20GPU%20ACCELERATION)
 
 ---
 
