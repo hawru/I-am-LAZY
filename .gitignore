@@ -1,0 +1,57 @@
+# Python dependencies and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AI models and GPU libraries
+models/
+cuda/
+*.dll
+*.safetensors
+*.onnx
+*.bin
+*.pt
+*.pth
+
+# Personal files and generated videos
+input/
+output/
+temp/
+logs/
+.deleted-clips/
+preferences.json
+checkpoint.json
+resume-job.json
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+
+# Credentials
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Compiled application and installer
+build/
+dist/
+installer-output/
+*.exe
+*.zip
+*.7z
+
+# Local backups
+*.backup*
+*.bak
+*.py.*backup*
+
+# Local development settings
+.vscode/
+
+# Additional update backups
+*.before-*
+*.monitor-backup-*
