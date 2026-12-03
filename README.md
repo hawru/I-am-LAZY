@@ -1,49 +1,207 @@
-# I am LAZY. — v0.4
-Powered by AI, Inspired by Laziness
+# 🐈 I am LAZY.
 
-Free local video clipping and translated captions for Windows. No paid AI API, account, API token, or Codex subscription is needed to run the editor. It uses Python, Faster-Whisper, FFmpeg, NumPy and CustomTkinter. Public model and Python dependency downloads require internet initially and may be rate-limited. Input videos are processed locally.
+### Powered by AI. Inspired by laziness.
 
-## Upgrade or install
-1. Keep your v0.1/v0.2 folders and videos. Extract this ZIP into a new folder, e.g. `D:\I-am-LAZY-v0.3`. Do not delete the old folder.
-2. Python 3.12 x64 with the `py` launcher is required. Double-click `START.bat`. It installs the dependencies in this folder's own `.venv` on first launch. PyAV is constrained to `<19` for compatibility.
-3. In **Settings**, browse to the old `models` directory (e.g. `D:\I-am-LAZY-v0.2\models`) to reuse your downloads. You can also select a local CTranslate2 model folder with `model.bin`, `config.json`, and `tokenizer.json`. Set your preferred output directory.
-4. In **Studio**, choose a video, source language, model, clip count, duration, aspect ratio, and device. Select **MAKE ME CONTENT**.
-5. Use **Cancel** to terminate the active worker and its FFmpeg children. Finished clips are retained. Incomplete temporary files are cleaned up when possible. The model cache may retain partial downloads for a later retry.
+*Made for tamad na gaya mo.*
 
-## Local models and offline use
-- Start with `small` for testing. `medium` and `large-v3` are larger and more resource intensive; they may improve Korean-to-English translation but accuracy is not guaranteed.
-- **Settings → Download / verify selected model** downloads the chosen public model only if the selected cache does not already contain it. Select the model in Studio first. Turn off Offline mode during the initial download.
-- An unauthenticated Hugging Face warning is not a billing warning. Anonymous downloads can be throttled or fail. No token is required by this application. Retry later or point Settings to a complete local CTranslate2 model folder. There is no guarantee that a public download is available at all times.
-- Once installed and cached, switch on **Offline mode**. The worker uses local-only model lookup, refuses incomplete models, and does not contact Hugging Face. Dependency installation still requires internet when packages are missing.
-- Whisper translates supported languages into English; uncheck translation to keep original speech language. Other target languages are not supported yet.
+&#x20;  &#x20;
 
-## GPU mode (optional, NVIDIA only)
-- **Studio → Processing device**: Auto (GPU if available), CPU, NVIDIA GPU (CUDA).
-- Auto checks CTranslate2's CUDA device count. GPU runs Whisper using FP16; CPU uses INT8. Optional CPU fallback retries on ordinary GPU errors. Native library crashes may require restarting in CPU mode.
-- Install an up-to-date NVIDIA driver and compatible CUDA 12 cuBLAS and cuDNN 9 libraries; the required DLLs must be on PATH. No CUDA libraries are bundled. See [Faster-Whisper GPU installation guide](https://github.com/SYSTRAN/faster-whisper#gpu). Use `nvidia-smi` in Command Prompt to check your GPU and driver. GPU speed depends on card and VRAM. Large models may exceed VRAM; use a smaller model or CPU.
-- AMD/Intel GPU inference is not supported in this version. FFmpeg rendering still uses CPU for all devices. GPU selection only accelerates speech recognition and translation.
+[**Download I am LAZY**](https://github.com/hawru/I-am-LAZY/releases) · [Report a Bug](https://github.com/hawru/I-am-LAZY/issues)
 
-## Captions
-Precise mode (default) re-extracts and transcribes the audio of each selected clip on its own timeline instead of relying only on long-video timestamps. This can improve timing, but it adds processing time and translated sentence timing can still be imperfect. If captions appear late, set **Captions → offset** to `-0.3` or `-0.5` seconds and export again. Positive values delay captions. Four color presets are available. In **Captions**, adjust the font size (16–120 pixels at a 1280-pixel long edge). Click **Load video frame** to preview the first frame of the selected video with the chosen crop/fit layout and aspect ratio. Drag the sample caption inside the frame, or click a new position, and use **Reset position** to restore the default lower-center placement. These settings are applied to all captions on the next export. Font size scales proportionally at 1080p. Avoid placing the text too close to edges: long captions may extend past the frame. The preview uses sample text, not the actual translated transcript, and the rendering font may differ slightly. SRT does not store the styling or position. SRT files accompany MP4s; you may open them from My Clips and edit externally, but that does not change already burned-in captions. No word-by-word animation, per-caption positioning, or full built-in caption editor yet.
+---
 
-## Features and limits
-- Dark/yellow desktop UI with a tiny looping pixel-art cat GIF, Instagram feedback link, updated Filipino tagline, Studio, My Clips, Captions and Settings; file browsing, optional drag/drop, saved preferences, live logs, a busy indicator, and clip list with external playback. There is no invented time estimate.
-- Audio energy and dialogue cue based highlight scoring, not a true laughter classifier or multimodal humor model. It may select loud rather than funny moments. No AI face tracking; use fit or center crop. Aspect ratios 9:16, 1:1, 16:9; 1280 or 1920 long edge.
-- Uses no online model inference. Model files can be large and temporary WAVs require disk space. Only publish footage you have rights to use.
-- Git repository excludes cache, output, input and preferences. Included Agent Skill is optional; the app does not need an agent or token.
+## 📖 About the Project
 
-## Troubleshooting
-- Missing Python: install Python 3.12 x64 and launcher. Run `py -3.12 --version`.
-- Dependencies: delete `.venv\ready-v03.txt` and rerun START.bat; this forces dependency verification/installation, not deletion of models.
-- GPU error: enable CPU fallback or select CPU. Check official NVIDIA dependencies above.
-- Model download error: retry, select smaller model, or use an existing complete cache/local folder.
-- Check the Studio log for errors.
+Too lazy to edit videos manually? Same. That's why I built this.
 
-## CLI
-```
-.venv\Scripts\python.exe engine.py "D:\vlog.mp4" "D:\clips\test" --language ko --count 3 --length 30 --model small --device auto --offset -0.3
-```
-Add `--offline` for cached-only operation, `--cache "D:\I-am-LAZY\models"` to reuse old downloads, or `--fast-captions` to skip clip-level reanalysis. Use `--font-size 60 --caption-x 0.5 --caption-y 0.7` to customize the caption anchor (0–1 normalized coordinates from top-left). Use `--help` for all options.
+**I am LAZY** is a locally powered AI video editing application designed to transform long-form videos into entertaining short-form content with minimal effort.
 
-## Testing
-Run `.venv\Scripts\python.exe -m unittest discover -s tests -v`. This release was checked for Python syntax, nine unit tests, and six FFmpeg exports using synthetic footage (two sizes/positions across all three aspect ratios); full Windows GUI, CUDA execution and real Korean speech translation require testing on the target PC.
+It automatically identifies potential funny moments, translates multilingual conversations, generates synchronized captions, and exports short-form videos.
+
+This project was developed using Python, open-source GitHub repositories, machine learning models, and AI-assisted development to automate repetitive video editing tasks without relying on paid AI APIs or subscriptions.
+
+## ✨ Features
+
+### Intelligent Video Processing
+
+- Automatic funny moment and highlight detection
+- Multilingual speech recognition
+- Automatic English translation
+- Synchronized caption generation
+- Multiple clip generation
+- Support for 9:16, 1:1, and 16:9 aspect ratios
+
+### Caption Customization
+
+- Adjustable font size
+- Multiple caption colors
+- Draggable caption positioning
+- Magnetic center snapping
+- Manual caption timing adjustment
+- SRT subtitle exports
+- Caption re-exporting using saved analysis
+
+### Performance and Hardware
+
+- CPU processing
+- NVIDIA GPU acceleration
+- Automatic CPU fallback
+- Real-time CPU, GPU, and RAM utilization
+- Multiple local AI models
+- Offline processing using cached models
+
+### Progress and Recovery
+
+- Overall processing progress
+- Automatic checkpoint saving
+- Pause and resume
+- Cancellation
+- Recovery from interrupted processing
+- Reusable speech analysis
+
+### User Experience
+
+- Modern dark-mode interface
+- Animated pixel-art cats
+- Sleeping cat logo
+- Cat-chasing-fish progress bar
+- Clip management gallery
+- Video renaming and deletion
+- Customizable application settings
+
+Because even AI deserves a little personality.
+
+## 🧠 AI Models
+
+I am LAZY uses Faster-Whisper for local speech recognition and translation.
+
+| Model    | Speed              | Resource Usage | General Accuracy |
+| -------- | ------------------ | -------------- | ---------------- |
+| Tiny     | Very fast          | Very low       | Basic            |
+| Base     | Fast               | Low            | Fair             |
+| Small    | Balanced           | Moderate       | Good             |
+| Medium   | Slower             | High           | Very good        |
+| Large-v3 | Resource intensive | Very high      | Generally best   |
+
+All models run locally on your computer. No paid AI tokens are required.
+
+Models must be downloaded initially before they can be used offline. Actual performance depends on your hardware and the quality of the source audio.
+
+## ⚙️ How It Works
+
+1. Import a long-form video.
+2. Analyze audio and spoken dialogue.
+3. Detect and rank potential entertaining moments.
+4. Transcribe and translate conversations.
+5. Generate synchronized captions.
+6. Render short-form video clips.
+7. Review and export your content.
+
+All AI inference and video rendering are performed locally.
+
+## 📥 Installation
+
+### Windows
+
+1. Visit the [Releases page](https://github.com/hawru/I-am-LAZY/releases).
+2. Download the Windows installer under Assets.
+3. Extract the ZIP file if applicable.
+4. Run the setup executable.
+5. Follow the installation instructions.
+6. Launch I am LAZY.
+7. Download your preferred AI model.
+
+The standalone application is intended to work without requiring a separate Python or VS Code installation.
+
+### System Requirements
+
+- Windows 10 or Windows 11, 64-bit
+- Compatible CPU
+- NVIDIA GPU for optional GPU acceleration
+- Sufficient storage for AI models and generated videos
+- Internet connection for initial model downloads
+
+GPU acceleration requires compatible NVIDIA drivers and CUDA/cuDNN libraries. CPU processing remains available without GPU support.
+
+## 🔒 Free, Local, and Private
+
+I am LAZY is designed around three principles:
+
+- No paid AI APIs.
+- No mandatory subscriptions.
+- No unnecessary cloud video processing.
+
+Your videos are processed directly on your computer.
+
+Internet access may be required for downloading AI models and optional update checks. Once the necessary models are cached, processing can be performed offline.
+
+## 🛠️ Technology Stack
+
+This project is made possible by the open-source community.
+
+| Technology                                                      | Purpose                            |
+| --------------------------------------------------------------- | ---------------------------------- |
+| [Python](https://www.python.org/)                               | Core application development       |
+| [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper)     | Speech recognition and translation |
+| [OpenAI Whisper](https://github.com/openai/whisper)             | Multilingual speech models         |
+| [CTranslate2](https://github.com/OpenNMT/CTranslate2)           | Optimized local AI inference       |
+| [FFmpeg](https://ffmpeg.org/)                                   | Video and audio processing         |
+| [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) | Desktop user interface             |
+| [Pillow](https://github.com/python-pillow/Pillow)               | Image processing and animations    |
+| [psutil](https://github.com/giampaolo/psutil)                   | Hardware utilization monitoring    |
+| [PyInstaller](https://github.com/pyinstaller/pyinstaller)       | Application packaging              |
+| [Inno Setup](https://jrsoftware.org/isinfo.php)                 | Windows installer creation         |
+
+## 🚧 Development Roadmap
+
+- [ ] Improved visual humor detection
+- [ ] Intelligent face tracking
+- [ ] Automatic comedic zooms
+- [ ] Advanced caption animations
+- [ ] Automatic sound effects
+- [ ] Improved clip preview experience
+- [ ] Additional caption presets
+- [ ] Further performance optimization
+- [ ] Stable public release
+
+## ⚠️ Beta Disclaimer
+
+I am LAZY is currently under active development.
+
+Users may experience bugs, inaccurate translations, imperfect highlight selection, caption synchronization issues, or hardware compatibility problems.
+
+Automatic recovery resumes from the last saved checkpoint rather than the exact moment an interruption occurred.
+
+Please review generated content before publishing, and only use footage you have permission to process and redistribute.
+
+## 💌 Feedback and Bug Reports
+
+For bugs and improvement opportunities, shoot me a DM **@celopant**.
+
+Instagram: [@celophant](https://www.instagram.com/celophant/)
+
+You can also submit feedback through [GitHub Issues](https://github.com/hawru/I-am-LAZY/issues).
+
+When reporting an issue, please include:
+
+- Windows version
+- CPU and GPU specifications
+- Selected AI model
+- Description of the issue
+- Screenshot or error message, if available
+
+Please remove any sensitive information from your logs before sharing them.
+
+## 💛 Acknowledgments
+
+Special thanks to the developers and contributors behind the open-source repositories, machine learning models, and libraries that made this application possible.
+
+Created by [**hawru**](https://github.com/hawru) through AI-assisted development, curiosity, experimentation, and an excessive desire to automate everything.
+
+Third-party libraries and models retain their respective licenses.
+
+---
+
+### Be lazy. Stay creative. 🐾
+
+*Made for tamad na gaya mo.*
