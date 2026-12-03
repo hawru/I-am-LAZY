@@ -1,0 +1,101 @@
+# NVIDIA GPU Acceleration — CUDA Setup Guide
+
+**I am LAZY. | Windows Beta**  
+*Powered by AI. Inspired by laziness.*
+
+CUDA is optional. It allows a compatible NVIDIA graphics card to accelerate AI speech recognition and translation in I am LAZY. If you do not have an NVIDIA GPU, you can continue using CPU processing without installing CUDA.
+
+## 1. Requirements
+
+- I am LAZY installed on a 64-bit Windows PC.
+- An NVIDIA GPU compatible with CUDA 12 and the bundled AI engine.
+- An up-to-date, compatible NVIDIA graphics driver.
+- Enough free disk space for the runtime libraries and AI models.
+
+Download or update your graphics driver from [NVIDIA's official driver page](https://www.nvidia.com/en-us/drivers/). Restart Windows if the driver installer requests it.
+
+## 2. Download the CUDA libraries
+
+For the CUDA 12 / cuDNN 9 configuration of I am LAZY, use the **CUDA12_v2** Windows library package from Purfview's repository.
+
+**[Download CUDA libraries — Purfview GitHub Releases](https://github.com/Purfview/whisper-standalone-win/releases/tag/libs)**
+
+1. Open the link above and scroll to **Assets**.
+2. Choose the Windows archive labeled `CUDA12_v2` (cuBLAS 12.4.5.8 and cuDNN 9.5.1.17).
+3. Download the archive. Do not choose the Linux package, CUDA 11, or CUDA12_v1.
+4. Extract it using [7-Zip](https://www.7-zip.org/) or another compatible archive extractor.
+
+The package contains the runtime DLLs needed for the AI engine. You do not need to install the entire CUDA development toolkit just to follow this local runtime setup. This is a third-party archive referenced by the [Faster-Whisper documentation](https://github.com/SYSTRAN/faster-whisper#gpu).
+
+## 3. Locate your I am LAZY installation folder
+
+1. Close I am LAZY completely.
+2. Open the Windows Start menu and search for **I am LAZY**.
+3. Right-click the application and select **Open file location**.
+4. If Windows opens a shortcut folder, right-click the shortcut and select **Open file location** again. Alternatively, open the shortcut's **Properties** and check its **Target**.
+5. Confirm that the folder contains `I-am-LAZY.exe`, `I-am-LAZY-Worker.exe`, and `_internal`.
+
+The actual path depends on where you installed the application. Common locations include `C:\Program Files` and `%LOCALAPPDATA%\Programs`.
+
+## 4. Add the CUDA folder
+
+1. Inside the installation folder, create a new folder named `cuda`.
+2. Copy the extracted runtime DLL files into that folder, keeping all required libraries together. If the archive has a subfolder containing the DLLs, copy the DLLs themselves from that subfolder.
+3. If Windows asks for administrator permission to copy files into Program Files, approve it only if you trust the downloaded files and have permission to modify the installation.
+
+The intended application-local layout is:
+
+```text
+I am LAZY/
+├── I-am-LAZY.exe
+├── I-am-LAZY-Worker.exe
+├── _internal/
+├── Third-party notices/
+├── Getting Started.txt
+└── cuda/
+    ├── cublas64_12.dll
+    ├── cublasLt64_12.dll
+    ├── cudnn64_9.dll
+    └── ... (all other DLLs from the package)
+```
+
+The DLLs should be directly inside `cuda`, not inside another nested archive folder such as `cuda/CUDA12_v2/`. Do not replace files in `_internal` or copy these libraries into Windows system folders.
+
+> **Beta compatibility note:** This folder layout assumes the packaged worker searches the `cuda` directory beside the executables. If your installed build does not recognize these libraries, report the issue rather than moving or overwriting bundled DLLs at random.
+
+## 5. Enable and test GPU processing
+
+1. Reopen I am LAZY.
+2. Select the GPU/CUDA processing option in the application.
+3. Select a downloaded AI model (try Small first).
+4. Process a short test video.
+5. Check the processing status or logs for CUDA initialization and GPU use. You can also open Task Manager → Performance → GPU and look at CUDA/Compute activity or dedicated GPU memory usage during transcription.
+
+GPU activity is not expected to remain constant throughout every stage. Some video editing tasks may still run on the CPU.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| GPU is not detected | Confirm that your PC has a compatible NVIDIA GPU, update the driver, and restart the app. |
+| Missing cuBLAS or cuDNN DLL | Check that you extracted the entire CUDA12_v2 Windows library package into the `cuda` folder. |
+| GPU processing still fails | Confirm the installed worker supports this CUDA/cuDNN combination and folder layout; report the exact error. |
+| CUDA out of memory | Try a smaller AI model, close other GPU-intensive apps, or switch to CPU processing. |
+| No NVIDIA GPU | Use CPU mode. CUDA installation is not required. |
+
+For an additional driver check, open Command Prompt and run `nvidia-smi`. If it works, it should display your NVIDIA GPU and driver information. This does not by itself confirm that I am LAZY can load its runtime libraries.
+
+## Credits and support
+
+- [NVIDIA](https://developer.nvidia.com/cuda-zone) — CUDA technology
+- [Purfview](https://github.com/Purfview/whisper-standalone-win) — downloadable runtime library packages
+- [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) — local speech recognition and translation
+- [CTranslate2](https://github.com/OpenNMT/CTranslate2) — optimized AI inference
+
+Third-party software and libraries retain their respective licenses.
+
+If you experience problems, open an [issue on GitHub](https://github.com/hawru/I-am-LAZY/issues) with your Windows version, GPU model, driver version, selected AI model, and exact error message. Remove any sensitive information from logs before sharing them.
+
+---
+
+*Made for tamad na gaya mo.*
