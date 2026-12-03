@@ -2,7 +2,7 @@
 
 ### Powered by AI. Inspired by laziness.
 
-*Made for tamad na gaya mo.*
+*Turn longform videos into carefully picked shortform videos with ease*
 
 &#x20;  &#x20;
 
@@ -176,9 +176,7 @@ Please review generated content before publishing, and only use footage you have
 
 ## 💌 Feedback and Bug Reports
 
-For bugs and improvement opportunities, shoot me a DM **@celopant**.
-
-Instagram: [@celophant](https://www.instagram.com/celophant/)
+For bugs and improvement opportunities:
 
 You can also submit feedback through [GitHub Issues](https://github.com/hawru/I-am-LAZY/issues).
 
@@ -195,8 +193,6 @@ Please remove any sensitive information from your logs before sharing them.
 ## 💛 Acknowledgments
 
 Special thanks to the developers and contributors behind the open-source repositories, machine learning models, and libraries that made this application possible.
-
-Created by [**hawru**](https://github.com/hawru) through AI-assisted development, curiosity, experimentation, and an excessive desire to automate everything.
 
 Third-party libraries and models retain their respective licenses.
 
