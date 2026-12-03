@@ -1,5 +1,5 @@
-# I am LAZY. — v0.3
-**Made for tamad na gaya mo**
+# I am LAZY. — v0.4
+Powered by AI, Inspired by Laziness
 
 Free local video clipping and translated captions for Windows. No paid AI API, account, API token, or Codex subscription is needed to run the editor. It uses Python, Faster-Whisper, FFmpeg, NumPy and CustomTkinter. Public model and Python dependency downloads require internet initially and may be rate-limited. Input videos are processed locally.
 
@@ -47,6 +47,3 @@ Add `--offline` for cached-only operation, `--cache "D:\I-am-LAZY\models"` to re
 
 ## Testing
 Run `.venv\Scripts\python.exe -m unittest discover -s tests -v`. This release was checked for Python syntax, nine unit tests, and six FFmpeg exports using synthetic footage (two sizes/positions across all three aspect ratios); full Windows GUI, CUDA execution and real Korean speech translation require testing on the target PC.
-
-## Feedback
-For bugs and improvement opportunities, shoot me a DM @celopant. [Instagram](https://www.instagram.com/celophant/).
